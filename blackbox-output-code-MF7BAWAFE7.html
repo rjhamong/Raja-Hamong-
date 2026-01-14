@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Raja Hamong - Teknologi AI Masa Depan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #0a0f28;
+      color: #00ffff;
+      font-family: 'Orbitron', sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding: 20px;
+      align-items: center;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid #00ffff;
+      padding-bottom: 1rem;
+      width: 100%;
+      max-width: 900px;
+    }
+    header h1 {
+      font-size: 3rem;
+      text-shadow: 0 0 10px #00ffff;
+    }
+    header p {
+      font-size: 1.5rem;
+      color: #00cccc;
+    }
+    .profile-img-container {
+      text-align: center;
+      margin-bottom: 2rem;
+      width: 100%;
+      max-width: 900px;
+    }
+    .profile-img-container img {
+      max-width: 250px;
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 0 30px #00ffff;
+      border: 3px solid #00ffff;
+    }
+    section {
+      background: rgba(0, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      max-width: 900px;
+      box-shadow: 0 0 20px #00ffff;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    h2 {
+      border-bottom: 2px solid #00ffff;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    ul li {
+      padding: 0.5rem 0;
+      font-size: 1.2rem;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    input, textarea {
+      background: #001022;
+      border: 2px solid #00ffff;
+      border-radius: 5px;
+      color: #00ffff;
+      padding: 0.8rem;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+      resize: vertical;
+    }
+    input:focus, textarea:focus {
+      border-color: #00ffea;
+    }
+    button {
+      background: #00ffff;
+      border: none;
+      padding: 1rem;
+      color: #001022;
+      font-weight: 700;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: background-color 0.3s ease;
+      max-width: 150px;
+      align-self: flex-start;
+    }
+    button:hover {
+      background: #00ccbb;
+    }
+    #responseMessage {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      color: #00ff99;
+      min-height: 1.5rem;
+    }
+    footer {
+      text-align: center;
+      margin-top: auto;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #007f7f;
+      border-top: 1px solid #004040;
+      width: 100%;
+      max-width: 900px;
+    }
+    @keyframes glow {
+      from {
+        box-shadow: 0 0 10px #00ffff, 0 0 30px #00ffff;
+      }
+      to {
+        box-shadow: 0 0 20px #00ffea, 0 0 40px #00ffea;
+      }
+    }
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.2rem;
+      }
+      header p {
+        font-size: 1.2rem;
+      }
+      section {
+        max-width: 90%;
+      }
+      .profile-img-container img {
+        max-width: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Raja Hamong</h1>
+    <p>Professor of AI & Future Technology</p>
+  </header>
+
+  <div class="profile-img-container">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/4QCuRXhpZgAATU0AKgAAAAgABwESAAMAAAABAAEAAIdpAAQAAAABAAAAVgAAAAAAAAB4AQAAAQAAAEgAAAABcGFpbnQubmV0IDQuMi4xNQAA/9sAQwACAQEBAQECAQEBAQECAQEBAQICAgQEBAQICAgIEBwUEBgkFBQgHCAkJDAsKCwoKECMPEQkNEA0PEhYSGxgaHBoaGhw0JCYmJCkpKSkqMDEx/9sAQwECAgICAgMECAgMEAwMDBAQDBAcFBQkGBwoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCv/wAARCADAAMADASIAAhEBAxEB/8QAGwABAQADAQEAAAAAAAAAAAAAAAMEBQYHAgf/xAAyEAACAQIDBAgHBQEAAAAAAAABAgMEBREGEiExQQcSExUiYQcyUWFxgZGhscHR8CQzUmL/xAAZAQEAAwEBAAAAAAAAAAAAAAAAAwQFAgb/xAAqEQACAgECBAUDBAAAAAAAAAAABAgMRBCESEzFBURQiMmEyodHBFSNicsHw/9oADAMBAAIRAxEAPwDesNQkpafOCNdaHpPNCNrWWO7GqShjHu7Pmu30hxZxUDmlzqKHIXUIqbz1HBEk2NqkLWgc+HJE70zwxsNYZ9pEEKRfcXmoRTFkcSW5xNZ4SvWH064pBmJbEIqIXI3PFTTBiFE2ZVii5ZONGWpmHowJEaCt9TpQ/hioewoQfMhwPS5BK4Ki6/T+BKeKpKQloO+96o+SeupjvRihCjpFGvZswZ4sX6TPa73WZcPK6+p+XHnLU93V+XWnJdsTaPtdp6lKA6UVBLDBxTKVpEi0kRkqBkkcqJseRwBL87zQfoBK9LDVTDe6jqP83nvDJiXTW1GNo44hPo6i7zLNLv1nq6dwAGxNc+k+3s6TWOqVuwpQHV67DPUJXVXc9qr4LEfT6Pp7WVRWkoUUxJoSl7YHmYG2U96DGpNqXTyoudACdknhyQPrMoIqV/xm7tp+pk7iyCWhHSq7MjiKuN6kwclBsdWy9z6lZaYc/Bcz4dp/5eU5xaOTZHgugirKekHnrSLx+zSZ8bwogNzEK7HOMuT0kEyT8RZLAnqelaLR6kvo4p5nYVjXD/wClZXjQKhx/Pajpsom2vBhl8LbaZd5HQtLtqQHMPkgxCeFJ1tPzXDLX1mfm+23mZiWpKWjPBTKI7RQEDVcrEeJWeKRjx/tWr9GodJuG9vcpU50TWpoujC74X0n5RyPSdVNMau0qPTjRo7XlHsszltS2V06UgpWFQKXZch2AyvtU6G+Ddh+fUvQv4W9LW1B6BwYVyDNuV2knkHzSFuTnVbf1chLeoF6R6+lXYbitfUbJNLAAUxJROhPoWQpG9v0dgKnf
